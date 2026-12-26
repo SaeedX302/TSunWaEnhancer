@@ -1,6 +1,7 @@
 package com.waenhancer.ui.screens.dashboard
 
 import com.waenhancer.app.R
+import androidx.compose.ui.res.stringResource
 import com.waenhancer.utils.UiText
 
 import androidx.compose.animation.core.LinearEasing
@@ -100,7 +101,7 @@ fun DashboardBentoScreen() {
                         )
                         Spacer(modifier = Modifier.width(spacing.stackSm))
                         Text(
-                            text = "WaEnhancerX",
+                            text = stringResource(R.string.app_name),
                             style = typography.headlineMd,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.onSurface,

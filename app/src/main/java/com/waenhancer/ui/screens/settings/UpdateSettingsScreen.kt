@@ -326,7 +326,7 @@ fun UpdateSettingsScreen() {
         val isChannel = selectionType == "channel"
         val isFrequency = selectionType == "frequency"
         val options = when {
-            isChannel -> UpdateChannel.entries.reversed().map { Triple(it.id, channelLabel(it), channelDescription(it)) }
+            isChannel -> UpdateChannel.offered().map { Triple(it.id, channelLabel(it), channelDescription(it)) }
             isFrequency -> updateFrequencyOptions().map { Triple(it.first, it.second, null) }
             else -> ignoredUpdateOptions().map { Triple(it.first, it.second, null) }
         }

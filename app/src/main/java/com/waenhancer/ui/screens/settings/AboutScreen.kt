@@ -165,22 +165,33 @@ object AvatarCache {
         return File(File(context.cacheDir, "github_avatars"), digest)
     }
 
-    private fun downloadAvatar(url: String): Pair<ByteArray, Bitmap>? {
-        val connection = URL(url).openConnection() as HttpURLConnection
-        return try {
-            connection.setRequestProperty("User-Agent", "WaEnhancerX-App")
+    private fun downloadAvatar(startUrl: String): Pair<ByteArray, Bitmap>? {
+        var current = startUrl
+        repeat(5) {
+            val connection = URL(current).openConnection() as HttpURLConnection
+            connection.instanceFollowRedirects = false
+            connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) TSunEnhancer")
             connection.connectTimeout = 8000
             connection.readTimeout = 8000
-            connection.doInput = true
             connection.connect()
-            if (connection.responseCode !in 200..299) return null
-
+            val code = connection.responseCode
+            if (code in 300..399) {
+                val next = connection.getHeaderField("Location")
+                connection.disconnect()
+                if (next.isNullOrBlank()) return null
+                current = if (next.startsWith("http")) next else URL(URL(current), next).toString()
+                return@repeat
+            }
+            if (code !in 200..299) {
+                connection.disconnect()
+                return null
+            }
             val bytes = connection.inputStream.use { it.readBytes() }
-            val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
-            bytes to decoded
-        } finally {
             connection.disconnect()
+            val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
+            return bytes to decoded
         }
+        return null
     }
 }
 
@@ -188,7 +199,8 @@ object AvatarCache {
 fun AsyncAvatarImage(
     url: String,
     contentDescription: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    fallbackRes: Int = 0
 ) {
     val context = LocalContext.current
     var bitmap by remember(url) { mutableStateOf(AvatarCache.get(url)) }
@@ -201,14 +213,18 @@ fun AsyncAvatarImage(
         }
     }
 
-    if (bitmap != null) {
-        Image(
+    when {
+        bitmap != null -> Image(
             bitmap = bitmap!!.asImageBitmap(),
             contentDescription = contentDescription,
             modifier = modifier
         )
-    } else {
-        Box(
+        fallbackRes != 0 -> Image(
+            painter = painterResource(fallbackRes),
+            contentDescription = contentDescription,
+            modifier = modifier
+        )
+        else -> Box(
             modifier = modifier.background(WaexTheme.colors.primary.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center
         ) {
@@ -255,7 +271,7 @@ fun AboutScreen() {
         contributors.add(
             GitHubContributor(
                 login = "SaeedX302",
-                avatarUrl = "https://github.com/SaeedX302.png",
+                avatarUrl = "https://avatars.githubusercontent.com/u/114274102?v=4",
                 htmlUrl = "https://github.com/SaeedX302",
                 contributions = 0
             )
@@ -348,7 +364,7 @@ fun AboutScreen() {
 
             val client = OkHttpClient()
             val request = Request.Builder()
-                .url("https://api.github.com/repos/SaeedX302/TSunWaEnhancerV2/stats/contributors")
+                .url("https://api.github.com/repos/SaeedX302/TSunWaEnhancer/stats/contributors")
                 .header("User-Agent", "WaEnhancerX-App")
                 .header(UiText.get(R.string.waex_ui_accept, "Accept"), "application/vnd.github.v3+json")
                 .build()
@@ -578,7 +594,7 @@ fun AboutScreen() {
 
                     // GitHub Issues button
                     OutlinedButton(
-                        onClick = { openUrl("https://github.com/SaeedX302/TSunWaEnhancerV2/issues") },
+                        onClick = { openUrl("https://github.com/SaeedX302/TSunWaEnhancer/issues") },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp),
@@ -661,6 +677,7 @@ fun AboutScreen() {
                                         AsyncAvatarImage(
                                             url = contributor.avatarUrl,
                                             contentDescription = contributor.login,
+                                            fallbackRes = if (contributor.login.equals("SaeedX302", true)) R.drawable.ic_saeed_avatar else 0,
                                             modifier = Modifier
                                                 .size(48.dp)
                                                 .clip(CircleShape)
@@ -762,6 +779,7 @@ fun AboutScreen() {
                         AsyncAvatarImage(
                             url = user.avatarUrl,
                             contentDescription = user.login,
+                            fallbackRes = if (user.login.equals("SaeedX302", true)) R.drawable.ic_saeed_avatar else 0,
                             modifier = Modifier
                                 .size(64.dp)
                                 .clip(CircleShape)

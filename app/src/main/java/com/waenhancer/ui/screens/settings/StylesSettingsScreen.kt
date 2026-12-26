@@ -26,7 +26,9 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
+import com.waenhancer.ui.components.SectionFold
 import com.waenhancer.ui.components.WaexCategoryHeader
+import com.waenhancer.ui.components.rememberSectionExpansion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -102,7 +104,7 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
             StyleGroup(group.id, icon, group.items())
         }
     }
-    val expandedSections = remember { mutableStateMapOf<String, Boolean>() }
+    val expandedSections = rememberSectionExpansion()
 
     LaunchedEffect(navController.targetSubTabId) {
         val target = navController.targetSubTabId
@@ -132,6 +134,7 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
             if (groupIdx != -1) {
                 val group = groups[groupIdx]
                 expandedSections[group.title] = true
+                SectionFold.setOpen(context, "styles", group.title, true)
                 val itemIdx = group.items.indexOfFirst { it.key == target }.coerceAtLeast(0)
                 val cardIndex = 2 + (groupIdx * 2)
                 val estimatedRowHeight = with(density) { 72.dp.roundToPx() }
@@ -328,14 +331,16 @@ fun StylesSettingsScreen(targetEpoch: Int = 0) {
         // Render Style Groups
         val activeGroups = if (selectedTab == "appearance") appearanceGroups else layoutGroups
         activeGroups.forEach { group ->
-            val isExpanded = expandedSections[group.title] ?: true
+            val isExpanded = expandedSections[group.title] ?: SectionFold.isOpen(context, "styles", group.title)
             stickyHeader(key = "header_${group.title}") {
                 WaexCategoryHeader(
                     title = LocalizationHelper.getLocalizedSectionTitle(context, group.title),
                     icon = group.icon,
                     isExpanded = isExpanded,
                     onToggleExpand = {
-                        expandedSections[group.title] = !isExpanded
+                        val next = !isExpanded
+                        expandedSections[group.title] = next
+                        SectionFold.setOpen(context, "styles", group.title, next)
                     }
                 )
             }

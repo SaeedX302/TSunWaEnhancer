@@ -33,6 +33,8 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
+import com.waenhancer.ui.components.SectionFold
+import com.waenhancer.ui.components.rememberSectionExpansion
 import com.waenhancer.ui.components.WaexCategoryHeader
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -108,7 +110,7 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
 
     val isPro = LocalIsPro.current
     val onActivatePro = LocalOnActivatePro.current
-    val expandedSections = remember { mutableStateMapOf<String, Boolean>() }
+    val expandedSections = rememberSectionExpansion()
 
     val mediaGroups = remember {
         FeatureCatalog.groupsFor(2, null).map { group ->
@@ -117,6 +119,7 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
     }
 
     val density = LocalDensity.current
+    val context = LocalContext.current
 
     LaunchedEffect(navController.scrollToTargetKey) {
         val target = navController.scrollToTargetKey
@@ -126,6 +129,7 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
             if (groupIdx != -1) {
                 val group = mediaGroups[groupIdx]
                 expandedSections[group.title] = true
+                SectionFold.setOpen(context, "media", group.title, true)
                 val itemIdx = group.items.indexOfFirst { it.key == target }.coerceAtLeast(0)
                 val cardIndex = 2 + (groupIdx * 2)
                 val estimatedRowHeight = with(density) { 72.dp.roundToPx() }
@@ -146,7 +150,6 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
         }
     }
 
-    val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     fun readMediaKey(key: String): Boolean {
         // The UI must reflect the settings consumed by hooks, not stale legacy aliases.
@@ -268,14 +271,16 @@ fun MediaStatusHubScreen(targetEpoch: Int = 0) {
 
         // Media setting cards with sticky headers
         mediaGroups.forEach { group ->
-            val isExpanded = expandedSections[group.title] ?: true
+            val isExpanded = expandedSections[group.title] ?: SectionFold.isOpen(context, "media", group.title)
             stickyHeader(key = "header_${group.title}") {
                 WaexCategoryHeader(
                     title = LocalizationHelper.getLocalizedSectionTitle(context, group.title),
                     icon = group.icon,
                     isExpanded = isExpanded,
                     onToggleExpand = {
-                        expandedSections[group.title] = !isExpanded
+                        val next = !isExpanded
+                        expandedSections[group.title] = next
+                        SectionFold.setOpen(context, "media", group.title, next)
                     }
                 )
             }

@@ -74,7 +74,7 @@ fun installRiskMessage(isDowngrade: Boolean, target: UpdateChannel, installed: U
     val parts = buildList {
         if (isDowngrade) add(UiText.get(R.string.waex_ui_install_risk_downgrade, "This replaces your installed version with an older one. Data written by the newer version may not be readable by the older one."))
         if (target != UpdateChannel.STABLE && target.stabilityRank < installed.stabilityRank) {
-            add(UiText.get(R.string.waex_ui_install_risk_prerelease, "Beta and nightly builds are not release-tested and may contain bugs."))
+            add(UiText.get(R.string.waex_ui_install_risk_prerelease, "Beta builds are not release-tested and may contain bugs."))
         }
     }
     return parts.takeIf { it.isNotEmpty() }?.joinToString("\n\n")

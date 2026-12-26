@@ -54,6 +54,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.waenhancer.ui.components.StitchSwitch
+import com.waenhancer.ui.components.SectionFold
+import com.waenhancer.ui.components.rememberSectionExpansion
 import com.waenhancer.ui.designsystem.WaexIcons
 import com.waenhancer.ui.designsystem.WaexTheme
 import androidx.compose.animation.AnimatedVisibility
@@ -119,7 +121,7 @@ fun GlobalPrivacySettingsScreen(
 
     val privacyGroups = remember { FeatureCatalog.groupsFor(1, "privacy").map { SettingGroup(it.id, it.items()) } }
     val conversationGroups = remember { FeatureCatalog.groupsFor(1, "conversation").map { SettingGroup(it.id, it.items()) } }
-    val expandedSections = remember { mutableStateMapOf<String, Boolean>() }
+    val expandedSections = rememberSectionExpansion()
 
     fun getPrivacyGroupIcon(groupId: String): ImageVector = when (groupId) {
         "presence_online_visibility" -> WaexIcons.Security
@@ -161,6 +163,7 @@ fun GlobalPrivacySettingsScreen(
             if (groupIdx != -1) {
                 val group = groups[groupIdx]
                 expandedSections[group.title] = true
+                SectionFold.setOpen(context, "privacy", group.title, true)
                 val itemIdx = group.items.indexOfFirst { it.key == target }.coerceAtLeast(0)
                 val cardIndex = if (selectedTab == "privacy") 4 + (groupIdx * 2) else 2 + (groupIdx * 2)
                 val estimatedRowHeight = with(density) { 72.dp.roundToPx() }
@@ -442,14 +445,16 @@ fun GlobalPrivacySettingsScreen(
 
         // Hubs & Advanced Modules (only on Privacy tab)
         if (selectedTab == "privacy") {
-            val isHubsExpanded = expandedSections["hubs"] ?: true
+            val isHubsExpanded = expandedSections["hubs"] ?: SectionFold.isOpen(context, "privacy", "hubs")
             stickyHeader(key = "header_hubs") {
                 WaexCategoryHeader(
                     title = stringResource(R.string.advanced_hubs_vaults),
                     icon = WaexIcons.Security,
                     isExpanded = isHubsExpanded,
                     onToggleExpand = {
-                        expandedSections["hubs"] = !isHubsExpanded
+                        val next = !isHubsExpanded
+                        expandedSections["hubs"] = next
+                        SectionFold.setOpen(context, "privacy", "hubs", next)
                     }
                 )
             }
@@ -589,14 +594,16 @@ fun GlobalPrivacySettingsScreen(
         // Setting Groups
         val activeGroups = if (selectedTab == "privacy") privacyGroups else conversationGroups
         activeGroups.forEach { group ->
-            val isExpanded = expandedSections[group.title] ?: true
+            val isExpanded = expandedSections[group.title] ?: SectionFold.isOpen(context, "privacy", group.title)
             stickyHeader(key = "header_${group.title}") {
                 WaexCategoryHeader(
                     title = LocalizationHelper.getLocalizedSectionTitle(context, group.title),
                     icon = getPrivacyGroupIcon(group.title),
                     isExpanded = isExpanded,
                     onToggleExpand = {
-                        expandedSections[group.title] = !isExpanded
+                        val next = !isExpanded
+                        expandedSections[group.title] = next
+                        SectionFold.setOpen(context, "privacy", group.title, next)
                     }
                 )
             }

@@ -47,9 +47,13 @@ class UpdateChannelTest {
     }
 
     @Test fun selectionFallsBackToInstalledChannel() {
-        assertEquals(UpdateChannel.NIGHTLY, UpdateChannel.resolveSelected(null, "2.0.9-nightly.1"))
+        assertEquals(UpdateChannel.BETA, UpdateChannel.resolveSelected(null, "2.0.9-nightly.1"))
         assertEquals(UpdateChannel.STABLE, UpdateChannel.resolveSelected("bogus", "2.0.9"))
         assertEquals(UpdateChannel.BETA, UpdateChannel.resolveSelected("beta", "2.0.9"))
+        assertEquals(UpdateChannel.BETA, UpdateChannel.fromVersionName("2.1.0-tsun.6"))
+        assertEquals(UpdateChannel.BETA, UpdateChannel.resolveSelected("stable", "2.1.0-tsun.6"))
+        assertEquals(UpdateChannel.BETA, UpdateChannel.resolveSelected("nightly", "2.1.0-tsun.6"))
+        assertEquals(20100506L, code("2.1.0-tsun.6"))
     }
 
     @Test fun legacyInstallUsesNameDerivedCode() {

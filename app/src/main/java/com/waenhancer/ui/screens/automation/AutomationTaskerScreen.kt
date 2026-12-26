@@ -10,7 +10,9 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
+import com.waenhancer.ui.components.SectionFold
 import com.waenhancer.ui.components.WaexCategoryHeader
+import com.waenhancer.ui.components.rememberSectionExpansion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -116,7 +118,7 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
     val navController = LocalWaexNavController.current
     val context = LocalContext.current
     val listState = rememberLazyListState()
-    val expandedSections = remember { mutableStateMapOf<String, Boolean>() }
+    val expandedSections = rememberSectionExpansion()
 
     LaunchedEffect(navController.targetSubTabId) {
         val target = navController.targetSubTabId
@@ -148,11 +150,13 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
             if (target == "tasker_integration") {
                 selectedTab = "automation"
                 expandedSections["automation"] = true
+                SectionFold.setOpen(context, "automation", "automation", true)
                 delay(120)
                 listState.animateScrollToItem(1)
             } else if (target == "voice_transcription") {
                 selectedTab = "ai"
                 expandedSections["ai_service"] = true
+                SectionFold.setOpen(context, "automation", "ai_service", true)
                 delay(120)
                 listState.animateScrollToItem(1)
             } else if (target in aiConfigKeys) {
@@ -160,6 +164,8 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                 voiceTranscriptionEnabled = true
                 expandedSections["ai_service"] = true
                 expandedSections["ai_config"] = true
+                SectionFold.setOpen(context, "automation", "ai_service", true)
+                SectionFold.setOpen(context, "automation", "ai_config", true)
                 delay(150)
                 listState.animateScrollToItem(3)
             }
@@ -290,14 +296,16 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
                 }
             )
 
-            val isAutomationExpanded = expandedSections["automation"] ?: true
+            val isAutomationExpanded = expandedSections["automation"] ?: SectionFold.isOpen(context, "automation", "automation")
             stickyHeader(key = "header_automation") {
                 WaexCategoryHeader(
                     title = stringResource(R.string.subtab_automation),
                     icon = WaexIcons.AutoAwesome,
                     isExpanded = isAutomationExpanded,
                     onToggleExpand = {
-                        expandedSections["automation"] = !isAutomationExpanded
+                        val next = !isAutomationExpanded
+                        expandedSections["automation"] = next
+                        SectionFold.setOpen(context, "automation", "automation", next)
                     }
                 )
             }
@@ -399,14 +407,16 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
             }
 
             if (taskerIntegrationEnabled) {
-                val isTaskerToolsExpanded = expandedSections["tasker_tools"] ?: true
+                val isTaskerToolsExpanded = expandedSections["tasker_tools"] ?: SectionFold.isOpen(context, "automation", "tasker_tools")
                 stickyHeader(key = "header_tasker_tools") {
                     WaexCategoryHeader(
                         title = stringResource(R.string.tasker_integration_box_title),
                         icon = WaexIcons.Extension,
                         isExpanded = isTaskerToolsExpanded,
                         onToggleExpand = {
-                            expandedSections["tasker_tools"] = !isTaskerToolsExpanded
+                            val next = !isTaskerToolsExpanded
+                            expandedSections["tasker_tools"] = next
+                            SectionFold.setOpen(context, "automation", "tasker_tools", next)
                         }
                     )
                 }
@@ -491,14 +501,16 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
 
         } else {
             // Audio & AI Tab Content
-            val isAiServiceExpanded = expandedSections["ai_service"] ?: true
+            val isAiServiceExpanded = expandedSections["ai_service"] ?: SectionFold.isOpen(context, "automation", "ai_service")
             stickyHeader(key = "header_ai_service") {
                 WaexCategoryHeader(
                     title = UiText.get(R.string.feat_voice_transcription_title, "Audio Transcription"),
                     icon = WaexIcons.Mic,
                     isExpanded = isAiServiceExpanded,
                     onToggleExpand = {
-                        expandedSections["ai_service"] = !isAiServiceExpanded
+                        val next = !isAiServiceExpanded
+                        expandedSections["ai_service"] = next
+                        SectionFold.setOpen(context, "automation", "ai_service", next)
                     }
                 )
             }
@@ -583,14 +595,16 @@ fun AutomationTaskerScreen(targetEpoch: Int = 0) {
 
             // AI Setup Parameters
             if (voiceTranscriptionEnabled) {
-                val isAiConfigExpanded = expandedSections["ai_config"] ?: true
+                val isAiConfigExpanded = expandedSections["ai_config"] ?: SectionFold.isOpen(context, "automation", "ai_config")
                 stickyHeader(key = "header_ai_config") {
                     WaexCategoryHeader(
                         title = UiText.get(R.string.waex_ui_ai_transcription_provider, "AI Engine Configuration"),
                         icon = WaexIcons.Settings,
                         isExpanded = isAiConfigExpanded,
                         onToggleExpand = {
-                            expandedSections["ai_config"] = !isAiConfigExpanded
+                            val next = !isAiConfigExpanded
+                            expandedSections["ai_config"] = next
+                            SectionFold.setOpen(context, "automation", "ai_config", next)
                         }
                     )
                 }

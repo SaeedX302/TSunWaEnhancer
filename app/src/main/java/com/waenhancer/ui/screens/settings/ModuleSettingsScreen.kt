@@ -529,7 +529,7 @@ private fun HeroEngineCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Image(
                     painter = painterResource(R.drawable.ic_app_logo),
-                    contentDescription = "WA Enhancer X",
+                    contentDescription = stringResource(R.string.app_name),
                     modifier = Modifier
                         .size(44.dp)
                         .clip(RoundedCornerShape(10.dp))
@@ -538,7 +538,7 @@ private fun HeroEngineCard(
                 Spacer(Modifier.width(14.dp))
 
                 Column(modifier = Modifier.weight(1f)) {
-                    WaexSheetTitle("WA Enhancer X")
+                    WaexSheetTitle(stringResource(R.string.app_name))
                     Text(
                         text = "Styles, Hooking & Config Mode",
                         style = typography.bodySm,
