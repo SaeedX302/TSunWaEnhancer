@@ -114,8 +114,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import java.text.DateFormat
 
-private const val PROJECT_URL = "https://github.com/SaeedX302/TSunWaEnhancerV2"
-private const val STARGAZERS_DATA_URL = "https://api.github.com/repos/SaeedX302/TSunWaEnhancerV2/stargazers?per_page=100"
+private const val PROJECT_URL = "https://github.com/SaeedX302/TSunWaEnhancer"
+private const val STARGAZERS_DATA_URL = "https://api.github.com/repos/SaeedX302/TSunWaEnhancer/stargazers?per_page=100"
 private const val GITHUB_PROFILE_API_URL = "https://waex.mubashar.dev/api/v1/github/users"
 
 private data class GitHubStargazer(

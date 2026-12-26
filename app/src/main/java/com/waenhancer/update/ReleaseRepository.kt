@@ -59,20 +59,23 @@ data class WaexRelease(
 }
 
 object ReleaseRepository {
-    /** Repositories whose release assets and pages may be trusted. */
-    internal val ALLOWED_REPOSITORIES = listOf("SaeedX302/TSunWaEnhancerV2")
+    /** Repositories whose release assets and pages may be trusted. The V2 path is the old name. */
+    internal val ALLOWED_REPOSITORIES = listOf(
+        "SaeedX302/TSunWaEnhancer",
+        "SaeedX302/TSunWaEnhancerV2",
+    )
 
     /**
      * Repository serving each channel through the GitHub Releases API fallback: stable and beta
      * live in the Xposed module repository, nightly only in WaEnhancerX/WaEnhancerX.
      */
     internal val CHANNEL_REPOSITORIES = mapOf(
-        UpdateChannel.STABLE to "SaeedX302/TSunWaEnhancerV2",
-        UpdateChannel.BETA to "SaeedX302/TSunWaEnhancerV2",
-        UpdateChannel.NIGHTLY to "SaeedX302/TSunWaEnhancerV2",
+        UpdateChannel.STABLE to "SaeedX302/TSunWaEnhancer",
+        UpdateChannel.BETA to "SaeedX302/TSunWaEnhancer",
+        UpdateChannel.NIGHTLY to "SaeedX302/TSunWaEnhancer",
     )
-    internal const val INDEX_BASE_URL = "https://raw.githubusercontent.com/SaeedX302/TSunWaEnhancerV2/release-index/"
-    const val RELEASES_URL = "https://github.com/SaeedX302/TSunWaEnhancerV2/releases"
+    internal const val INDEX_BASE_URL = "https://raw.githubusercontent.com/SaeedX302/TSunWaEnhancer/release-index/"
+    const val RELEASES_URL = "https://github.com/SaeedX302/TSunWaEnhancer/releases"
     private const val CACHE_TTL_MS = 3600_000L
     private const val API_MAX_PAGES = 3
     private const val API_WANTED_MATCHES = 30
@@ -82,9 +85,9 @@ object ReleaseRepository {
     private fun indexUrl(channel: UpdateChannel) = "$INDEX_BASE_URL${channel.id}.json"
     private fun apiUrl(channel: UpdateChannel, page: Int) =
         "https://api.github.com/repos/${CHANNEL_REPOSITORIES.getValue(channel)}/releases?per_page=100&page=$page"
-    private fun cacheKey(channel: UpdateChannel) = "releases_json_cache_v2_${channel.id}"
-    private fun fetchKey(channel: UpdateChannel) = "releases_last_fetch_v2_${channel.id}"
-    private fun etagKey(channel: UpdateChannel) = "releases_etag_v2_${channel.id}"
+    private fun cacheKey(channel: UpdateChannel) = "releases_json_cache_v3_${channel.id}"
+    private fun fetchKey(channel: UpdateChannel) = "releases_last_fetch_v3_${channel.id}"
+    private fun etagKey(channel: UpdateChannel) = "releases_etag_v3_${channel.id}"
 
     /** Parses a Releases API array, optionally keeping only one channel (by tag shape). */
     fun parseReleasesFromJson(json: String, channel: UpdateChannel? = null): List<WaexRelease> = runCatching {

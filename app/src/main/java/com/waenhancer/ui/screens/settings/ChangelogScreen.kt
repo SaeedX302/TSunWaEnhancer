@@ -118,10 +118,9 @@ fun ChangelogScreen() {
     val radius = WaexTheme.radius
     val pullToRefreshState = rememberPullToRefreshState()
     val installed = remember { InstalledBuild.read(context) }
-    val selectedChannel = remember { UpdateChannel.selected(context, installed) }
-    var tab by remember { mutableStateOf(selectedChannel) }
+    var tab by remember { mutableStateOf(UpdateChannel.offered(installed.channel)) }
     // The selected channel (for update checks), the viewed tab, and stable (for "Switch to stable").
-    val wantedChannels = remember(tab) { setOf(selectedChannel, tab, UpdateChannel.STABLE) }
+    val wantedChannels = remember(tab) { setOf(UpdateChannel.BETA, UpdateChannel.STABLE, tab) }
     var allReleases by remember { mutableStateOf(ReleaseRepository.getCachedReleases(context, wantedChannels)) }
     val releases = allReleases.filter { it.channel == tab }
     var loading by remember { mutableStateOf(releases.isEmpty()) }
@@ -163,7 +162,7 @@ fun ChangelogScreen() {
         allReleases,
         installed.versionName,
         installed.versionCode,
-        selectedChannel
+        installed.channel
     )
     val stableRelease = allReleases.filter { it.channel == UpdateChannel.STABLE }.maxByOrNull { it.versionCode }
     val allowDowngradeSetting = preferences.getBoolean("downgrades_enabled", false)
@@ -208,7 +207,7 @@ fun ChangelogScreen() {
         containerColor = colors.background
     ) { insets ->
         Column(Modifier.fillMaxSize().padding(insets)) {
-        val channelTabs = listOf(UpdateChannel.STABLE, UpdateChannel.BETA, UpdateChannel.NIGHTLY)
+        val channelTabs = UpdateChannel.offered()
         WaexSegmentedTabs(
             labels = channelTabs.map { channelLabel(it) },
             selectedIndex = channelTabs.indexOf(tab),
@@ -339,11 +338,6 @@ fun ChangelogScreen() {
                                     )
                                 }
                                 ReleaseKindChip(installedVersion)
-                                Badge(
-                                    if (BuildConfig.IS_DEBUG_VARIANT) UiText.get(R.string.waex_ui_build_debug, "Debug")
-                                    else UiText.get(R.string.waex_ui_build_release, "Release"),
-                                    colors.onSurfaceVariant
-                                )
                             }
                         }
                     }

@@ -56,10 +56,13 @@ object UpdateCheckCoordinator {
         scope.launch {
             try {
                 val installed = InstalledBuild.read(app)
-                val channel = UpdateChannel.selected(app, installed)
-                val releases = ReleaseRepository.fetchReleases(app, channels = setOf(channel))
+                // One release stream. A new GitHub release is offered even if its tag
+                // is not on the same channel label as the installed build.
+                val releases = ReleaseRepository.fetchReleases(app, channels = UpdateChannel.entries.toSet())
                 prefs.edit().putLong("update_last_check", now).apply()
-                val release = ReleaseRepository.findUpdate(releases, installed.versionName, installed.versionCode, channel)
+                val release = releases
+                    .filter { it.versionCode > installed.versionCode && !it.downloadUrl.isNullOrBlank() }
+                    .maxByOrNull { it.versionCode }
                 if (release == null) {
                     clearAvailableUpdate(app)
                     _availableRelease.value = null

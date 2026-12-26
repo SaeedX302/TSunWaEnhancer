@@ -9,6 +9,7 @@ import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
+import androidx.core.graphics.drawable.DrawableCompat;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -492,7 +493,11 @@ public class HomeScreenHeaderActionsHook extends BaseFeature {
             MenuItem waexBtn = menu.add(Menu.NONE, MENU_ID_WAEX_TOOLBAR, Menu.NONE, "TSWE");
             waexBtn.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
             Drawable logo = MenuIconLoader.logoIcon(context);
-            if (logo != null) waexBtn.setIcon(logo);
+            if (logo != null) {
+                logo = DrawableCompat.wrap(logo).mutate();
+                DrawableCompat.setTintList(logo, null);
+                waexBtn.setIcon(logo);
+            }
         }
         // In separate mode the quick-action sheet is unchanged; the archive
         // is reachable from the overflow menu even if it is hidden in the list.

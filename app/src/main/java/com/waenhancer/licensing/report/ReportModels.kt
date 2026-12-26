@@ -65,7 +65,7 @@ object ReportLogin {
     @JvmStatic fun loginIntent(token: String): Intent = github()
     @JvmStatic fun addDeviceSlotIntent(): Intent = github()
 
-    private fun github(): Intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/SaeedX302/TSunWaEnhancerV2/issues")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    private fun github(): Intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/SaeedX302/TSunWaEnhancer/issues")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }
 
 object TelegramLoginFlow {
@@ -103,5 +103,5 @@ object ReportSubmission {
 
     @JvmStatic
     fun submit(context: Context, request: Request, onProgress: (Progress) -> Unit): Outcome =
-        Outcome.Rejected("Send feedback at https://github.com/SaeedX302/TSunWaEnhancerV2/issues")
+        Outcome.Rejected("Send feedback at https://github.com/SaeedX302/TSunWaEnhancer/issues")
 }

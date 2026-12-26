@@ -25,11 +25,16 @@ enum class UpdateChannel(val id: String, val stabilityRank: Int) {
         private val nightlySuffix = Regex("^nightly\\.(\\d+)$", RegexOption.IGNORE_CASE)
         private val digits = Regex("\\d+")
 
-        fun fromId(id: String?): UpdateChannel? = entries.firstOrNull { it.id == id?.trim()?.lowercase() }
+        fun offered(): List<UpdateChannel> = listOf(STABLE, BETA)
 
-        /** `-nightly.` is NIGHTLY, no suffix is STABLE, every other suffix is BETA (legacy tags). */
+        /** Nightly is not shipped. Any saved nightly choice is beta. */
+        fun offered(channel: UpdateChannel): UpdateChannel = if (channel == NIGHTLY) BETA else channel
+
+        /** TSun builds are beta. `-nightly.` stays for old version-code math only and is not offered. */
         fun fromVersionName(name: String): UpdateChannel {
-            val suffix = suffixOf(normalizeVersion(name)) ?: return STABLE
+            val normalized = normalizeVersion(name)
+            if (normalized.contains("tsun", ignoreCase = true)) return BETA
+            val suffix = suffixOf(normalized) ?: return STABLE
             return if (suffix.startsWith("nightly.", ignoreCase = true)) NIGHTLY else BETA
         }
 
@@ -55,9 +60,13 @@ enum class UpdateChannel(val id: String, val stabilityRank: Int) {
             return base + slot
         }
 
-        /** Stored selection, falling back to the installed build's channel. */
-        fun resolveSelected(storedId: String?, installedVersionName: String): UpdateChannel =
-            fromId(storedId) ?: fromVersionName(installedVersionName)
+        fun fromId(id: String?): UpdateChannel? = entries.firstOrNull { it.id == id?.trim()?.lowercase() }
+
+        /** Stored selection, falling back to the installed build's channel. A tsun install is always beta. */
+        fun resolveSelected(storedId: String?, installedVersionName: String): UpdateChannel {
+            if (normalizeVersion(installedVersionName).contains("tsun", ignoreCase = true)) return BETA
+            return offered(fromId(storedId) ?: fromVersionName(installedVersionName))
+        }
 
         fun selected(context: Context, installed: InstalledBuild = InstalledBuild.read(context)): UpdateChannel =
             resolveSelected(

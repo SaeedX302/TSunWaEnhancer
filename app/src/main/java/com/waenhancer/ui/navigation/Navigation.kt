@@ -523,14 +523,14 @@ fun MainContainerScreen() {
                                 ) {
                                     Image(
                                         painter = painterResource(R.drawable.ic_app_logo),
-                                        contentDescription = "WaEnhancerX Logo",
+                                        contentDescription = "TSun Enhancer",
                                         modifier = Modifier
                                             .size(42.dp)
                                             .clip(RoundedCornerShape(10.dp))
                                     )
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "WaEnhancerX",
+                                            text = stringResource(R.string.app_name),
                                             style = typography.titleMd,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.onSurface
