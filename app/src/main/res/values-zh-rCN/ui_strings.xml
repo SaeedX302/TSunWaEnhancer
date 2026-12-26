@@ -986,7 +986,7 @@
     <string name="waex_l10n_version_check_unavailable">"版本检查不可用"</string>
     <string name="waex_l10n_recipient_unconfirmed">"无法验证聊天接收者"</string>
     <string name="waex_l10n_guard_unsupported">"您的 WhatsApp 版本 (%1$s) 与配置的版本规则不匹配。"</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE 无法从此 WhatsApp 进程读取其版本规则。请检查 WhatsApp 是否可以访问 com.tsunstudio.tsunenhancer及其资源。"</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE 无法从此 WhatsApp 进程读取其版本规则。请检查 WhatsApp 是否可以访问 com.tsun.waenhancer及其资源。"</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE 无法读取兼容性设置。请检查首选项桥并重启 WhatsApp。"</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE 无法确定已安装的 WhatsApp 版本。"</string>
     <string name="waex_l10n_guard_paused">"为安全起见，TSWE 功能已暂停。这并不表示功能兼容性已确认。"</string>

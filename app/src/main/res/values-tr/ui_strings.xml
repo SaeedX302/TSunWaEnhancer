@@ -986,7 +986,7 @@ Değişiklikleri uygulamak için WhatsApp yeniden başlatılsın mı?"</string>
     <string name="waex_l10n_version_check_unavailable">"Sürüm kontrolü yapılamıyor"</string>
     <string name="waex_l10n_recipient_unconfirmed">"Sohbet alıcısı doğrulanamıyor"</string>
     <string name="waex_l10n_guard_unsupported">"Sizin WhatsApp sürümünüz (%1$s) yapılandırılmış sürüm kurallarıyla eşleşmiyor."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE, bu WhatsApp işleminden sürüm kurallarını okuyamadı. WhatsApp'nin com.tsunstudio.tsunenhancer paketine ve kaynaklarına erişebildiğini kontrol edin."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE, bu WhatsApp işleminden sürüm kurallarını okuyamadı. WhatsApp'nin com.tsun.waenhancer paketine ve kaynaklarına erişebildiğini kontrol edin."</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE, uyumluluk ayarlarını okuyamadı. Tercih köprüsünü kontrol edin ve WhatsApp'i yeniden başlatın."</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE, yüklü WhatsApp sürümünü belirleyemedi."</string>
     <string name="waex_l10n_guard_paused">"TSWE özellikleri güvenlik nedeniyle duraklatıldı. Bu, işlevsel uyumluluk doğrulaması değildir."</string>

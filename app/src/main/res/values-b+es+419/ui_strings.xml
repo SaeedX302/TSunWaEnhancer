@@ -958,7 +958,7 @@
     <string name="waex_l10n_version_check_unavailable">"Comprobación de versión no disponible"</string>
     <string name="waex_l10n_recipient_unconfirmed">"No se pudo verificar el destinatario del chat"</string>
     <string name="waex_l10n_guard_unsupported">"Tu versión de WhatsApp (%1$s) no cumple las reglas de versión configuradas."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE no pudo leer sus reglas de versión desde este proceso de WhatsApp. Comprueba que WhatsApp pueda acceder al paquete com.tsunstudio.tsunenhancer y a sus recursos."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE no pudo leer sus reglas de versión desde este proceso de WhatsApp. Comprueba que WhatsApp pueda acceder al paquete com.tsun.waenhancer y a sus recursos."</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE no pudo leer los ajustes de compatibilidad. Revisa la conexión de preferencias y reinicia WhatsApp."</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE no pudo determinar la versión de WhatsApp instalada."</string>
     <string name="waex_l10n_guard_paused">"Las funciones de TSWE están en pausa por seguridad. Esto no confirma que sean compatibles."</string>

@@ -986,7 +986,7 @@
     <string name="waex_l10n_version_check_unavailable">"التحقق من الإصدار غير متاح"</string>
     <string name="waex_l10n_recipient_unconfirmed">"لا يمكن التحقق من مستلم الدردشة"</string>
     <string name="waex_l10n_guard_unsupported">"إصدار WhatsApp الخاص بك (%1$s) لا يتطابق مع قواعد الإصدار التي تم تكوينها."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"تعذر على TSWE قراءة قواعد الإصدار الخاصة به من عملية WhatsApp هذه. تأكد من أن WhatsApp يمكنه الوصول إلى حزمة com.tsunstudio.tsunenhancer ومواردها."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"تعذر على TSWE قراءة قواعد الإصدار الخاصة به من عملية WhatsApp هذه. تأكد من أن WhatsApp يمكنه الوصول إلى حزمة com.tsun.waenhancer ومواردها."</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE لم يتمكن من قراءة إعدادات التوافق. تحقق من جسر التفضيل وأعد تشغيل WhatsApp."</string>
     <string name="waex_l10n_guard_version_unknown">"تعذر على TSWE تحديد إصدار WhatsApp المثبت."</string>
     <string name="waex_l10n_guard_paused">"تم إيقاف ميزات TSWE مؤقتًا لأسباب تتعلق بالسلامة. هذا ليس تأكيدًا للتوافق الوظيفي."</string>

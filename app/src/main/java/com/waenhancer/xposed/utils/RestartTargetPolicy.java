@@ -19,7 +19,7 @@ final class RestartTargetPolicy {
     static boolean isSupportedTarget(String packageName, Set<String> declaredScope) {
         if (packageName == null || packageName.length() > 223
                 || !PACKAGE_NAME.matcher(packageName).matches()
-                || packageName.equals("com.tsunstudio.tsunenhancer")
+                || packageName.equals("com.tsun.waenhancer")
                 || packageName.startsWith("com.waenhancer.")) return false;
         return packageName.equals("com.whatsapp")
                 || packageName.equals("com.whatsapp.w4b")

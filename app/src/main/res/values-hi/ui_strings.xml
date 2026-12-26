@@ -986,7 +986,7 @@
     <string name="waex_l10n_version_check_unavailable">"संस्करण जाँच अनुपलब्ध"</string>
     <string name="waex_l10n_recipient_unconfirmed">"चैट प्राप्तकर्ता को सत्यापित नहीं किया जा सकता"</string>
     <string name="waex_l10n_guard_unsupported">"आपका WhatsApp संस्करण (%1$s) कॉन्फ़िगर किए गए संस्करण नियमों से मेल नहीं खाता है।"</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE इस WhatsApp प्रक्रिया से इसके संस्करण नियमों को नहीं पढ़ सका। जांचें कि WhatsApp com.tsunstudio.tsunenhancer और उसके संसाधनों तक पहुंच सकता है।"</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE इस WhatsApp प्रक्रिया से इसके संस्करण नियमों को नहीं पढ़ सका। जांचें कि WhatsApp com.tsun.waenhancer और उसके संसाधनों तक पहुंच सकता है।"</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE संगतता सेटिंग्स नहीं पढ़ सका। प्राथमिकता ब्रिज की जाँच करें और WhatsApp को पुनरारंभ करें।"</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE स्थापित WhatsApp संस्करण का निर्धारण नहीं कर सका।"</string>
     <string name="waex_l10n_guard_paused">"TSWE सुविधाएं सुरक्षा के लिए रोक दी गई हैं। यह कार्यात्मक अनुकूलता की पुष्टि नहीं है."</string>

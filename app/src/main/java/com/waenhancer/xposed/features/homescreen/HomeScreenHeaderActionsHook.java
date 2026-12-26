@@ -693,7 +693,7 @@ public class HomeScreenHeaderActionsHook extends BaseFeature {
                     /* onSettings  */ () -> {
                         try {
                             Intent intent =
-                                    activity.getPackageManager().getLaunchIntentForPackage("com.tsunstudio.tsunenhancer");
+                                    activity.getPackageManager().getLaunchIntentForPackage("com.tsun.waenhancer");
                             if (intent != null) activity.startActivity(intent);
                         } catch (Throwable ignored) { HookErrors.swallowed("HomeScreenHeaderActionsHook", ignored); }
                     },
@@ -736,7 +736,7 @@ public class HomeScreenHeaderActionsHook extends BaseFeature {
                 Activity activity = (Activity) activityObj;
                 try {
                     Intent intent =
-                            activity.getPackageManager().getLaunchIntentForPackage("com.tsunstudio.tsunenhancer");
+                            activity.getPackageManager().getLaunchIntentForPackage("com.tsun.waenhancer");
                     if (intent != null) activity.startActivity(intent);
                 } catch (Throwable ignored) { HookErrors.swallowed("HomeScreenHeaderActionsHook", ignored); }
             }

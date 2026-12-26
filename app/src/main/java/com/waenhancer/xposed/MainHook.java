@@ -63,9 +63,9 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  */
 public class MainHook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
 
-    public static final String RESTART_PERMISSION = "com.tsunstudio.tsunenhancer.permission.RESTART_TARGET";
+    public static final String RESTART_PERMISSION = "com.tsun.waenhancer.permission.RESTART_TARGET";
 
-    public static final String PACKAGE_MANAGER = "com.tsunstudio.tsunenhancer";
+    public static final String PACKAGE_MANAGER = "com.tsun.waenhancer";
     public static final String PACKAGE_WHATSAPP = "com.whatsapp";
     public static final String PACKAGE_BUSINESS = "com.whatsapp.w4b";
 

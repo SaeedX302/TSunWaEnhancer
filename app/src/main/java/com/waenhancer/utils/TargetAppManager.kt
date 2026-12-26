@@ -53,7 +53,7 @@ internal data class RootProbeResult(val scope: LsposedScopeSnapshot, val runtime
 internal object RootProbe {
     private const val PS_BEGIN = "WAEX_PS_BEGIN"
     private const val PS_END = "WAEX_PS_END"
-    private const val MODULE_PACKAGE_NAME = "com.tsunstudio.tsunenhancer"
+    private const val MODULE_PACKAGE_NAME = "com.tsun.waenhancer"
 
     /**
      * Only the target packages and the manager itself are kept. A full process list is 15 KB or more

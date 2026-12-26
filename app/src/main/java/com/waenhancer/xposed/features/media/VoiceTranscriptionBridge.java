@@ -119,7 +119,7 @@ final class VoiceTranscriptionBridge {
     static String describe(Throwable t) {
         StringBuilder out = new StringBuilder(t.getClass().getName());
         for (StackTraceElement frame : t.getStackTrace()) {
-            if (frame.getClassName().startsWith("com.tsunstudio.tsunenhancer")) {
+            if (frame.getClassName().startsWith("com.tsun.waenhancer")) {
                 out.append(" at ").append(frame.getClassName()).append('.').append(frame.getMethodName())
                         .append(':').append(frame.getLineNumber());
                 break;

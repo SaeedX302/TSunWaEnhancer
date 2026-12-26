@@ -160,7 +160,7 @@ public final class WaexPreferenceManager implements CustomAbPropsStore {
         }
     }
 
-    private static final Uri PREFS_URI = Uri.parse("content://com.tsunstudio.tsunenhancer.hookprovider/preferences");
+    private static final Uri PREFS_URI = Uri.parse("content://com.tsun.waenhancer.hookprovider/preferences");
 
     @Override
     public void putBoolean(String key, boolean value) {

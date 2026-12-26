@@ -41,7 +41,7 @@ public final class DexSearchEngine {
     public static void loadLibrary(@NonNull Context context) {
         try {
             String nativeLibraryDir = context.getPackageManager()
-                    .getApplicationInfo("com.tsunstudio.tsunenhancer", 0).nativeLibraryDir;
+                    .getApplicationInfo("com.tsun.waenhancer", 0).nativeLibraryDir;
             File libFile = new File(nativeLibraryDir, "libdexkit.so");
             if (libFile.exists()) {
                 System.load(libFile.getAbsolutePath());

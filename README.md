@@ -148,7 +148,7 @@ The [manifest](app/src/main/AndroidManifest.xml) declares the Xposed metadata an
    that release's notes.
 2. **Install:** Install the APK on the Android device.
 3. **Activate:** Enable TSun Enhancer in the loaded framework's manager.
-4. **Set scope:** Enable **TSun Enhancer** (`com.tsunstudio.tsunenhancer`) and the installed
+4. **Set scope:** Enable **TSun Enhancer** (`com.tsun.waenhancer`) and the installed
    target, such as `com.whatsapp` or `com.whatsapp.w4b`. System Framework (`android`)
    is not part of the declared scope in this source tree.
 5. **Restart and inspect:** Restart the selected processes as required by the

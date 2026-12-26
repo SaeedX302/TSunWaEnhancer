@@ -82,7 +82,7 @@ internal fun hasCurrentInjection(
 
 object WhatsAppPackageDetector {
 
-    private const val MODULE_PACKAGE = "com.tsunstudio.tsunenhancer"
+    private const val MODULE_PACKAGE = "com.tsun.waenhancer"
 
     /** Declared targets are available before Application/Context initialization. */
     @JvmStatic
@@ -117,7 +117,7 @@ object WhatsAppPackageDetector {
         // 2. Broadcast to WAEX process
         try {
             val intent = Intent("com.waenhancer.ACTION_TARGET_APP_ACTIVE").apply {
-                setPackage("com.tsunstudio.tsunenhancer")
+                setPackage("com.tsun.waenhancer")
                 putExtra("PACKAGE", packageName)
                 putExtra("TIMESTAMP", System.currentTimeMillis())
             }

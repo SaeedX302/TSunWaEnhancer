@@ -986,7 +986,7 @@ WhatsApp neu starten, um die Änderungen zu übernehmen?"</string>
     <string name="waex_l10n_version_check_unavailable">"Versionsprüfung nicht verfügbar"</string>
     <string name="waex_l10n_recipient_unconfirmed">"Der Chat-Empfänger kann nicht bestätigt werden"</string>
     <string name="waex_l10n_guard_unsupported">"Ihre WhatsApp-Version (%1$s) entspricht nicht den konfigurierten Versionsregeln."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE konnte seine Versionsregeln aus diesem WhatsApp-Prozess nicht lesen. Überprüfen Sie, ob WhatsApp auf das com.tsunstudio.tsunenhancer und seine Ressourcen zugreifen kann."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE konnte seine Versionsregeln aus diesem WhatsApp-Prozess nicht lesen. Überprüfen Sie, ob WhatsApp auf das com.tsun.waenhancer und seine Ressourcen zugreifen kann."</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE konnte die Kompatibilitätseinstellungen nicht lesen. Überprüfen Sie die Präferenzbrücke und starten Sie WhatsApp neu."</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE konnte die installierte Version WhatsApp nicht ermitteln."</string>
     <string name="waex_l10n_guard_paused">"TSWE-Funktionen werden aus Sicherheitsgründen pausiert. Dies ist keine Bestätigung der Funktionskompatibilität."</string>

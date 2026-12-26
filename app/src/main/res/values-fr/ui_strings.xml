@@ -986,7 +986,7 @@ Redémarrer WhatsApp pour appliquer les modifications ?"</string>
     <string name="waex_l10n_version_check_unavailable">"Vérification de version indisponible"</string>
     <string name="waex_l10n_recipient_unconfirmed">"Impossible de vérifier le destinataire du chat"</string>
     <string name="waex_l10n_guard_unsupported">"Votre version WhatsApp (%1$s) ne correspond pas aux règles de version configurées."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE n'a pas pu lire ses règles de version à partir de ce processus WhatsApp. Vérifiez que WhatsApp peut accéder au paquet com.tsunstudio.tsunenhancer et à ses ressources."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE n'a pas pu lire ses règles de version à partir de ce processus WhatsApp. Vérifiez que WhatsApp peut accéder au paquet com.tsun.waenhancer et à ses ressources."</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE n'a pas pu lire les paramètres de compatibilité. Vérifiez le pont de préférences et redémarrez WhatsApp."</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE n'a pas pu déterminer la version WhatsApp installée."</string>
     <string name="waex_l10n_guard_paused">"Les fonctionnalités TSWE sont suspendues pour des raisons de sécurité. Ceci ne constitue pas une confirmation de compatibilité fonctionnelle."</string>

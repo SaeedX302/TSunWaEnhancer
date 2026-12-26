@@ -21,7 +21,7 @@ android {
         val configuredVersionCode =
             project.findProperty("VERSION_CODE")?.toString()?.toInt() ?: 20100
 
-        applicationId = "com.tsunstudio.tsunenhancer"
+        applicationId = "com.tsun.waenhancer"
         minSdk = 24
         targetSdk = 36
         versionCode = configuredVersionCode

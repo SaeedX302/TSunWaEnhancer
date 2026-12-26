@@ -986,7 +986,7 @@ Mulai ulang WhatsApp untuk menerapkan perubahan?"</string>
     <string name="waex_l10n_version_check_unavailable">"Pemeriksaan versi tidak tersedia"</string>
     <string name="waex_l10n_recipient_unconfirmed">"Tidak dapat memverifikasi penerima obrolan"</string>
     <string name="waex_l10n_guard_unsupported">"Versi WhatsApp Anda (%1$s) tidak cocok dengan aturan versi yang dikonfigurasi."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE tidak dapat membaca aturan versinya dari proses WhatsApp ini. Periksa apakah WhatsApp dapat mengakses paket com.tsunstudio.tsunenhancer dan sumber dayanya."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE tidak dapat membaca aturan versinya dari proses WhatsApp ini. Periksa apakah WhatsApp dapat mengakses paket com.tsun.waenhancer dan sumber dayanya."</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE tidak dapat membaca pengaturan kompatibilitas. Periksa jembatan preferensi dan mulai ulang WhatsApp."</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE tidak dapat menentukan versi WhatsApp yang diinstal."</string>
     <string name="waex_l10n_guard_paused">"Fitur TSWE dijeda demi keamanan. Ini bukan konfirmasi kompatibilitas fungsional."</string>

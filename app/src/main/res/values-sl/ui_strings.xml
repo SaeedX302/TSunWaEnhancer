@@ -988,7 +988,7 @@ Znova zaženite WhatsApp, da uporabite spremembe?"</string>
     <string name="waex_l10n_version_check_unavailable">"Preverjanje različice ni na voljo"</string>
     <string name="waex_l10n_recipient_unconfirmed">"Ni mogoče preveriti prejemnika klepeta"</string>
     <string name="waex_l10n_guard_unsupported">"Vaša različica WhatsApp (%1$s) ne ustreza konfiguriranim pravilom različic."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE ni mogel prebrati svojih pravil različic iz tega procesa WhatsApp. Preverite, ali lahko WhatsApp dostopa do paketa com.tsunstudio.tsunenhancer in njegovih virov."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE ni mogel prebrati svojih pravil različic iz tega procesa WhatsApp. Preverite, ali lahko WhatsApp dostopa do paketa com.tsun.waenhancer in njegovih virov."</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE ni mogel prebrati nastavitev združljivosti. Preverite most nastavitev in znova zaženite WhatsApp."</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE ni mogel določiti nameščene različice WhatsApp."</string>
     <string name="waex_l10n_guard_paused">"Funkcije TSWE so za varnost začasno ustavljene. To ni potrditev funkcionalne združljivosti."</string>

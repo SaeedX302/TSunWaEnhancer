@@ -986,7 +986,7 @@
     <string name="waex_l10n_version_check_unavailable">"Проверка версии недоступна"</string>
     <string name="waex_l10n_recipient_unconfirmed">"Невозможно проверить получателя чата"</string>
     <string name="waex_l10n_guard_unsupported">"Ваша версия WhatsApp (%1$s) не соответствует настроенным правилам версии."</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE не смогла прочитать свои правила версии из этого процесса WhatsApp. Проверьте, что WhatsApp имеет доступ к пакету com.tsunstudio.tsunenhancer и его ресурсам."</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE не смогла прочитать свои правила версии из этого процесса WhatsApp. Проверьте, что WhatsApp имеет доступ к пакету com.tsun.waenhancer и его ресурсам."</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE не смогла прочитать настройки совместимости. Проверьте мост предпочтений и перезапустите WhatsApp."</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE не смогла определить установленную версию WhatsApp."</string>
     <string name="waex_l10n_guard_paused">"Функции TSWE приостановлены для безопасности. Это не подтверждение функциональной совместимости."</string>

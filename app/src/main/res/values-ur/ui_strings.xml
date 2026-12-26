@@ -986,7 +986,7 @@
     <string name="waex_l10n_version_check_unavailable">"ورژن چیک دستیاب نہیں"</string>
     <string name="waex_l10n_recipient_unconfirmed">"چیٹ وصول کنندہ کی تصدیق نہیں کی جا سکتی"</string>
     <string name="waex_l10n_guard_unsupported">"آپ کا WhatsApp ورژن (%1$s) ترتیب دیے گئے ورژن قوانین سے مطابقت نہیں رکھتا۔"</string>
-    <string name="waex_l10n_guard_rules_unavailable">"TSWE اس WhatsApp عمل سے اپنے ورژن قوانین پڑھ نہیں سکا۔ چیک کریں کہ WhatsApp com.tsunstudio.tsunenhancer اور اس کے وسائل تک رسائی حاصل کر سکتا ہے۔"</string>
+    <string name="waex_l10n_guard_rules_unavailable">"TSWE اس WhatsApp عمل سے اپنے ورژن قوانین پڑھ نہیں سکا۔ چیک کریں کہ WhatsApp com.tsun.waenhancer اور اس کے وسائل تک رسائی حاصل کر سکتا ہے۔"</string>
     <string name="waex_l10n_guard_prefs_unavailable">"TSWE مطابقت کی ترتیبات پڑھ نہیں سکا۔ ترجیحی پل کی جانچ کریں اور WhatsApp کو دوبارہ شروع کریں۔"</string>
     <string name="waex_l10n_guard_version_unknown">"TSWE نصب شدہ WhatsApp ورژن کا تعین نہیں کر سکا۔"</string>
     <string name="waex_l10n_guard_paused">"TSWE کی خصوصیات حفاظت کے لیے معطل کر دی گئی ہیں۔ یہ فعال مطابقت کی تصدیق نہیں ہے۔"</string>
